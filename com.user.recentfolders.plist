@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.recentfolders</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>__HOME__/Library/Scripts/sync_recent_folders.py</string>
+    </array>
+
+    <!-- Run once on login -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!--
+      Event-driven trigger. These three files/directories are touched by
+      macOS whenever a folder is "used" (opened in Finder, navigated into,
+      opened via `open`, etc.). Watching all three catches both the
+      LaunchServices and Finder code paths.
+    -->
+    <key>WatchPaths</key>
+    <array>
+        <string>__HOME__/Library/Application Support/com.apple.sharedfilelist</string>
+        <string>__HOME__/Library/Preferences/com.apple.finder.plist</string>
+        <string>__HOME__/Library/Preferences/com.apple.LaunchServices.plist</string>
+    </array>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/recentfolders.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/recentfolders.error.log</string>
+</dict>
+</plist>
