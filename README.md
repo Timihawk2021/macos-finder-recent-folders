@@ -155,6 +155,14 @@ or `~/Downloads` → see the FDA section above.
 - This setup gives you a **real folder** full of real symlinks with a
   **custom icon**, which behaves like any other Finder location.
 
+## Acknowledgements
+
+Huge thanks to [@ivg-design](https://github.com/ivg-design) for building
+[SidebarFavorites](https://github.com/ivg-design/SidebarFavorites) —
+without it, there would be no way to put a custom SF Symbol icon on a
+Finder sidebar entry, and this whole project wouldn't have a reason to
+exist. It's the missing macOS feature SidebarFavorites quietly fills.
+
 ## License
 
 MIT — see `LICENSE`.
