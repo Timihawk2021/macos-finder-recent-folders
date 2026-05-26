@@ -9,7 +9,7 @@ A macOS Finder sidebar entry called **"Recently Used"** that
   on your Mac — in real time, event-driven, no polling.
 
 The icon comes from
-[SidebarFavorites](https://github.com/ivg-design/SidebarFavorites).
+[SidebarFavorites](https://github.com/ivg-design/SidebarFavorites) Many thanks to https://github.com/ivg-design.
 The auto-rotating contents come from this repo: a small launchd + Python
 setup that maintains a folder of symlinks to the N most recently used
 folders.
