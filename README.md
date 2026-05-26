@@ -1,11 +1,29 @@
 # recent-folders-sync
 
-A small launchd + Python setup for macOS that maintains a folder of
-symlinks pointing to the **N most recently used folders** on your Mac.
+A macOS Finder sidebar entry called **"Recently Used"** that
 
-Pair it with [SidebarFavorites](https://github.com/ivg-design/SidebarFavorites)
-and you get a single, auto-updating **"Recently Used"** entry in the
-Finder sidebar — with a real icon and one click away.
+- carries a **custom SF Symbol icon** of your choosing
+  (e.g. `clock.arrow.circlepath`) instead of the generic grey folder
+  glyph macOS forces on regular sidebar favorites, and
+- **auto-updates its contents** to the 15 most recently used folders
+  on your Mac — in real time, event-driven, no polling.
+
+The icon comes from
+[SidebarFavorites](https://github.com/ivg-design/SidebarFavorites).
+The auto-rotating contents come from this repo: a small launchd + Python
+setup that maintains a folder of symlinks to the N most recently used
+folders.
+
+Why both pieces? macOS gives you neither out of the box:
+
+- Plain Finder sidebar favorites can't have a custom icon
+  → SidebarFavorites solves that.
+- The built-in *Recents* shows recent **files**, not folders, and a
+  Smart Folder (`.savedSearch`) can't carry a custom icon either
+  → this script solves that.
+
+Together they give you one fixed sidebar slot, one recognisable icon,
+and contents that follow how you actually work.
 
 ```
 ~/Documents/Recently Used/
@@ -60,13 +78,26 @@ To fix:
 This is a per-Mac, one-time manual step. There is no programmatic way
 to grant TCC permissions — that is the whole point of TCC.
 
-## Combining with SidebarFavorites
+## Setting up the icon (the whole point)
+
+This is what makes the entry stand out in the sidebar — without it
+you'd just have a folder of symlinks and a generic grey icon.
 
 1. Install [SidebarFavorites](https://github.com/ivg-design/SidebarFavorites)
-2. Add a new sidebar entry pointing to `~/Documents/Recently Used`
-3. Pick an SF Symbol icon, e.g. `clock.arrow.circlepath`
+   and enable its Finder Sync Extension under
+   *System Settings → Privacy & Security → Extensions → Finder Extensions*.
+2. Open the SidebarFavorites Manager.
+3. Add a new entry:
+   - **Path**: `~/Documents/Recently Used`
+   - **Icon**: an SF Symbol — `clock.arrow.circlepath` is the obvious
+     fit; alternatives that work well: `clock.badge`, `arrow.uturn.backward.circle`,
+     `square.stack.3d.up`.
+   - **Color**: pick something distinct so the entry is recognisable at
+     a glance.
+4. Save. The entry appears in the Finder sidebar with your icon.
 
-Done. The sidebar entry stays at a fixed path; its contents rotate.
+The sidebar slot itself stays fixed at that path — only the symlinks
+inside rotate. The icon never gets touched by the sync script.
 
 ## Customising
 
@@ -116,12 +147,13 @@ or `~/Downloads` → see the FDA section above.
 
 ## Why not just use macOS's built-in "Recents"?
 
-The Finder's *Recents* sidebar entry shows recent **files**, not folders.
-The closest built-in equivalent is a saved Smart Folder, but that's a
-`.savedSearch` file, not a real folder — SidebarFavorites can't put a
-SF Symbol icon on it, and you can't drop one of its results into another
-window via the sidebar. This setup gives you a real folder full of real
-(sym)links, which behaves like any other Finder location.
+- The Finder's *Recents* sidebar entry shows recent **files**, not folders.
+- A saved Smart Folder (`.savedSearch`) can show recent folders, but
+  it's a file with a fixed icon — you can't give it a custom SF Symbol
+  via SidebarFavorites, and it doesn't behave like a real folder when
+  you interact with it (dragging into other windows, etc.).
+- This setup gives you a **real folder** full of real symlinks with a
+  **custom icon**, which behaves like any other Finder location.
 
 ## License
 
