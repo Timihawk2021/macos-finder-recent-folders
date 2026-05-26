@@ -1,4 +1,4 @@
-# recent-folders-sync
+# macos-finder-recent-folders
 
 A macOS Finder sidebar entry called **"Recently Used"** that
 
@@ -53,8 +53,8 @@ No timer, no polling — pure event-driven.
 ## Install
 
 ```bash
-git clone https://github.com/<your-fork>/recent-folders-sync.git
-cd recent-folders-sync
+git clone https://github.com/Timihawk2021/macos-finder-recent-folders.git
+cd macos-finder-recent-folders
 ./install.sh
 ```
 
